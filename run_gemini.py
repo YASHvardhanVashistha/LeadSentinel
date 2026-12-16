@@ -19,13 +19,16 @@ def main():
     parser.add_argument('--model',default=DEFAULT_MODEL)
     parser.add_argument('--rpm',type=int,default=6,help='Maximum request rate; keep below your project quota')
     parser.add_argument('--check',action='store_true',help='Only execute one schema-validated preflight request')
+    parser.add_argument('--recover-v1-db',default=None,help='Recover a complete prior V1 run from its surviving SQLite file; only run V2 against Gemini')
     parser.add_argument('--output',default=None,help='New report directory; defaults to timestamped reports/live-*')
     args=parser.parse_args()
     if not 1<=args.rpm<=60:parser.error('--rpm must be from 1 to 60')
     print('Model:',args.model)
     print('Endpoint:',BASE_URL)
     print('This sends synthetic lead messages to Google. Verify your project quota and billing settings first.')
-    print('Full run: about 60 model requests plus one preflight; additional retry requests may occur.')
+    if args.recover_v1_db and not Path(args.recover_v1_db).is_file():
+        print('Recovery database not found. Run without --recover-v1-db to repeat both variants.');return 1
+    print('Recovery run: V2 plus preflight, about 30 model requests.' if args.recover_v1_db else 'Full run: about 60 model requests plus one preflight; additional retry requests may occur.')
     if not args.check and input('Ready to run with your project quota/billing? [y/N] ').strip().lower()!='y':
         print('Cancelled; no API request made.');return 1
     key=os.environ.get('GEMINI_API_KEY') or getpass.getpass('Gemini API key (hidden): ').strip()
@@ -47,7 +50,9 @@ def main():
         output.mkdir(parents=True)
         results=[]
         for v in ('v1','v2'):
-            r=evaluate(dataset,'live',v,progress=True,fail_on_api_error=True)
+            recover=args.recover_v1_db if v=='v1' else None
+            if recover:print('Recovering V1 from saved committed events (no model requests).')
+            r=evaluate(dataset,'live',v,progress=True,fail_on_api_error=True,recover_db=recover,expected_model=args.model)
             results.append(r)
             (output/f'{v}-results.json').write_text(json.dumps(r,indent=2),encoding='utf8')
         (output/'results.json').write_text(json.dumps(results,indent=2),encoding='utf8')

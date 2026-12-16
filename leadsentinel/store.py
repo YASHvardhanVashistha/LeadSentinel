@@ -1,5 +1,6 @@
 import datetime as dt, json, os, re, sqlite3, time, uuid
 from pathlib import Path
+from contextlib import contextmanager
 from .models import Qualification,email_key,phone_key
 from .qualify import qualify,guard
 from .scoring import score,route
@@ -62,8 +63,18 @@ class CRM:
     def __init__(self,path='leads.sqlite3',delivery=None,qualifier=qualify):
         self.path=str(path);self.delivery=delivery or (lambda message:None);self.qualifier=qualifier
         with self.connect() as db:db.executescript(SCHEMA)
+    @contextmanager
     def connect(self):
-        db=sqlite3.connect(self.path,timeout=4);db.row_factory=sqlite3.Row;db.execute('PRAGMA foreign_keys=ON');return db
+        # sqlite3.Connection's context manager commits/rolls back but does not close.
+        # Explicitly release the file handle even when a transaction raises.
+        db=sqlite3.connect(self.path,timeout=4)
+        try:
+            db.row_factory=sqlite3.Row
+            db.execute('PRAGMA foreign_keys=ON')
+            with db:
+                yield db
+        finally:
+            db.close()
     def table(self,name):
         if name not in {'leads','events','activity','outbox','errors','consultations'}:raise ValueError('Unknown table')
         with self.connect() as db:return [dict(x) for x in db.execute(f'SELECT * FROM {name}')]

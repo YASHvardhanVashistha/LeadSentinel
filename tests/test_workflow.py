@@ -74,6 +74,47 @@ class WorkflowTests(unittest.TestCase):
         with patch.object(self.crm,'_process',side_effect=sqlite3.OperationalError('locked')):
             with self.assertRaises(sqlite3.OperationalError):self.crm.process(self.website())
         self.assertTrue(Path(str(self.path)+'.deadletter.jsonl').exists())
+    def test_connection_closes_and_commits_or_rolls_back(self):
+        import sqlite3
+        with self.crm.connect() as db:
+            db.execute("CREATE TABLE close_test (x INTEGER)")
+            db.execute("INSERT INTO close_test VALUES (1)")
+        with self.assertRaises(sqlite3.ProgrammingError):
+            db.execute("SELECT 1")
+        with self.assertRaises(RuntimeError):
+            with self.crm.connect() as failed:
+                failed.execute("INSERT INTO close_test VALUES (2)")
+                raise RuntimeError("rollback")
+        with self.assertRaises(sqlite3.ProgrammingError):
+            failed.execute("SELECT 1")
+        with self.crm.connect() as read:
+            self.assertEqual([r[0] for r in read.execute("SELECT x FROM close_test")],[1])
+        # A Windows-compatible cleanup: no outstanding handle may prevent this.
+        self.path.unlink()
+        self.assertFalse(self.path.exists())
+    def test_recover_complete_run_without_provider_calls(self):
+        from evaluate import evaluate,write_report
+        data=json.loads((Path(__file__).resolve().parents[1]/'data/leads.json').read_text(encoding='utf8'))
+        def mock_model(e,v,m):
+            q,meta=qualify(e,v,'offline')
+            return q,{**meta,'model':'fixture-model','request_count':1}
+        crm=CRM(self.path,qualifier=mock_model)
+        for row in data:
+            crm.process(normalize(row['source'],row['payload']),'v1','live')
+        before=self.path.read_bytes()
+        with patch('leadsentinel.qualify.paced_request',side_effect=AssertionError('No provider calls in recovery')):
+            recovered=evaluate(data,'live','v1',recover_db=self.path,expected_model='fixture-model')
+        baseline=evaluate(data,'offline','v1')
+        for key in ('accuracy','routing_accuracy','field_accuracy','duplicate_accuracy','matrix','counts','invariants'):
+            self.assertEqual(recovered[key],baseline[key])
+        self.assertTrue(recovered['recovered_from_committed_events'])
+        self.assertIsNone(recovered['mean_latency_ms'])
+        self.assertEqual(self.path.read_bytes(),before)
+        report=self.path.parent/'recovery.md'
+        write_report([recovered],report)
+        self.assertIn('not retained',report.read_text(encoding='utf8'))
+        with self.assertRaises(RuntimeError):
+            evaluate(data,'live','v1',recover_db=self.path,expected_model='wrong-model')
     def test_raw_schema_invalid(self):
         with self.assertRaises(ValueError):parse_output('{"confidence": 1.4}')
 if __name__=='__main__':unittest.main()

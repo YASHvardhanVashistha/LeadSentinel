@@ -4,8 +4,8 @@ Engine mode: **offline**. Offline means deterministic test doubles, not live LLM
 
 | Variant | Score accuracy | Hot recall | Extraction | Routing | Dedup / replay | Mean latency ms | USD/event |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| v1 | 93.9% | 81.8% | 95.2% | 90.9% | 100.0% | 1.25 | 0.000000 |
-| v2 | 97.0% | 100.0% | 100.0% | 97.0% | 100.0% | 0.86 | 0.000000 |
+| v1 | 93.9% | 81.8% | 95.2% | 90.9% | 100.0% | 0.90 | 0.000000 |
+| v2 | 97.0% | 100.0% | 100.0% | 97.0% | 100.0% | 0.75 | 0.000000 |
 
 ## v1 — confusion matrix
 Models: ['offline-heuristic (not LLM)']. Provider calls: 0. Input/output tokens: 0/0. Latency includes all workflow operations and configured request pacing.
@@ -21,6 +21,8 @@ Models: ['offline-heuristic (not LLM)']. Provider calls: 0. Input/output tokens:
 | Hot | 100.0% | 81.8% |
 | Warm | 81.8% | 100.0% |
 | Cold | 100.0% | 100.0% |
+
+Mean qualification latency (non-policy, non-replay events; includes pacing/retries): 0.07 ms.
 
 Database counts: {'leads': 28, 'events': 32, 'outbox': 15, 'errors': 0}. Invariants: {'unique_outbox_actions': True, 'no_pending_opted_out_messages': True}. Fallback events: 0.
 
@@ -45,6 +47,8 @@ Models: ['offline-heuristic (not LLM)']. Provider calls: 0. Input/output tokens:
 | Hot | 91.7% | 100.0% |
 | Warm | 100.0% | 88.9% |
 | Cold | 100.0% | 100.0% |
+
+Mean qualification latency (non-policy, non-replay events; includes pacing/retries): 0.06 ms.
 
 Database counts: {'leads': 28, 'events': 32, 'outbox': 15, 'errors': 0}. Invariants: {'unique_outbox_actions': True, 'no_pending_opted_out_messages': True}. Fallback events: 0.
 
