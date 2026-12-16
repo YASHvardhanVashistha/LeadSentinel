@@ -1,0 +1,17 @@
+test_booking_simulation (test_workflow.WorkflowTests.test_booking_simulation) ... ok
+test_clarify_expiry (test_workflow.WorkflowTests.test_clarify_expiry) ... ok
+test_crm_deadletter (test_workflow.WorkflowTests.test_crm_deadletter) ... ok
+test_delivery_failure_routes_human (test_workflow.WorkflowTests.test_delivery_failure_routes_human) ... ok
+test_hot_and_cross_channel_dedup_and_replay (test_workflow.WorkflowTests.test_hot_and_cross_channel_dedup_and_replay) ... ok
+test_injection_cannot_trigger_auto_action (test_workflow.WorkflowTests.test_injection_cannot_trigger_auto_action) ... ok
+test_invalid_transition_rejected (test_workflow.WorkflowTests.test_invalid_transition_rejected) ... ok
+test_llm_exhaustion_low_confidence_and_review (test_workflow.WorkflowTests.test_llm_exhaustion_low_confidence_and_review) ... ok
+test_optout_is_sticky (test_workflow.WorkflowTests.test_optout_is_sticky) ... ok
+test_raw_schema_invalid (test_workflow.WorkflowTests.test_raw_schema_invalid) ... ok
+test_schema_repair (test_workflow.WorkflowTests.test_schema_repair) ... ok
+test_sensitive (test_workflow.WorkflowTests.test_sensitive) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.417s
+
+OK

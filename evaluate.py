@@ -1,0 +1,54 @@
+"""Repeatable evaluation against independently specified synthetic labels."""
+import argparse, collections, json, statistics, tempfile, time
+from pathlib import Path
+from leadsentinel.models import normalize
+from leadsentinel.store import CRM
+
+ROOT=Path(__file__).parent
+LABELS=['Hot','Warm','Cold']
+def evaluate(dataset,mode,variant):
+    matrix={k:{j:0 for j in LABELS} for k in LABELS};details=[];fields=[];runs=[]
+    with tempfile.TemporaryDirectory() as directory:
+        crm=CRM(Path(directory)/'eval.sqlite3')
+        for row in dataset:
+            start=time.perf_counter();result=crm.process(normalize(row['source'],row['payload']),variant,mode); latency=(time.perf_counter()-start)*1000
+            matrix[row['expected_score']][result['score']]+=1
+            comparisons={k: (str(result['qualification'].get(k)).casefold()==str(v).casefold()) for k,v in row['expected_fields'].items()}
+            fields+=list(comparisons.values())
+            replay_ok=result['replay']==row['expected_replay']
+            duplicate_ok=replay_ok and (row['expected_replay'] or result['duplicate_contact']==row['expected_duplicate'])
+            details.append({'id':row['id'],'category':row['category'],'expected_score':row['expected_score'],'actual_score':result['score'],'expected_route':row['expected_route'],'actual_route':result['route'],'score_correct':result['score']==row['expected_score'],'route_correct':result['route']==row['expected_route'],'duplicate_correct':duplicate_ok,'field_matches':comparisons,'latency_ms':round(latency,3),'meta':result['meta']})
+            if not result['replay']:runs.append(result['meta'])
+        counts={k:len(crm.table(k)) for k in ('leads','events','outbox','errors')}
+        distinct=len({(x['lead_id'],x['kind']) for x in crm.table('outbox')})
+        opted_ids={l['id'] for l in crm.table('leads') if l['status']=='Opted-out'}
+        audit_invariants={'unique_outbox_actions':distinct==counts['outbox'],'no_pending_opted_out_messages':not any(x['lead_id'] in opted_ids and x['state']=='pending' for x in crm.table('outbox'))}
+    metrics={}
+    for c in LABELS:
+        tp=matrix[c][c]; predicted=sum(matrix[k][c] for k in LABELS);actual=sum(matrix[c].values())
+        metrics[c]={'precision':tp/predicted if predicted else 0,'recall':tp/actual if actual else 0}
+    costs=[m['cost_usd'] for m in runs]
+    return {'mode':mode,'variant':variant,'n':len(details),'accuracy':sum(d['score_correct'] for d in details)/len(details),'routing_accuracy':sum(d['route_correct'] for d in details)/len(details),'field_accuracy':sum(fields)/len(fields),'duplicate_accuracy':sum(d['duplicate_correct'] for d in details)/len(details),'matrix':matrix,'per_class':metrics,'mean_latency_ms':statistics.mean(d['latency_ms'] for d in details),'mean_cost_usd_per_event':sum(costs)/len(details) if all(x is not None for x in costs) else None,'counts':counts,'invariants':audit_invariants,'details':details,'fallback_events':sum(bool(m.get('fallback')) for m in runs)}
+def write_report(results,path):
+    pct=lambda x:f'{100*x:.1f}%'
+    text=['# LeadSentinel evaluation report','',f'Engine mode: **{results[0]["mode"]}**. Offline means deterministic test doubles, not live LLM results. Synthetic data only. The same evaluation sequence was replayed in two fresh databases.','', '| Variant | Score accuracy | Hot recall | Extraction | Routing | Dedup / replay | Mean latency ms | USD/event |','|---|---:|---:|---:|---:|---:|---:|---:|']
+    for r in results:
+        cost='unknown (pricing not provided)' if r['mean_cost_usd_per_event'] is None else f'{r["mean_cost_usd_per_event"]:.6f}'
+        text.append(f'| {r["variant"]} | {pct(r["accuracy"])} | {pct(r["per_class"]["Hot"]["recall"])} | {pct(r["field_accuracy"])} | {pct(r["routing_accuracy"])} | {pct(r["duplicate_accuracy"])} | {r["mean_latency_ms"]:.2f} | {cost} |')
+    for r in results:
+        text.extend(['',f'## {r["variant"]} — confusion matrix','', '| Actual / predicted | Hot | Warm | Cold |','|---|---:|---:|---:|'])
+        for k in LABELS:text.append('| '+k+' | '+' | '.join(str(r['matrix'][k][j]) for j in LABELS)+' |')
+        text.extend(['','| Class | Precision | Recall |','|---|---:|---:|']+[f'| {k} | {pct(r["per_class"][k]["precision"])} | {pct(r["per_class"][k]["recall"])} |' for k in LABELS])
+        text.extend(['',f'Database counts: {r["counts"]}. Invariants: {r["invariants"]}. Fallback events: {r["fallback_events"]}.','','### Failure analysis',''])
+        for d in r['details']:
+            misses=[k for k,v in d['field_matches'].items() if not v]
+            if not (d['score_correct'] and d['route_correct'] and d['duplicate_correct']) or misses:text.append(f'- {d["id"]} ({d["category"]}): score {d["actual_score"]} vs {d["expected_score"]}; route {d["actual_route"]} vs {d["expected_route"]}; field mismatches: {", ".join(misses) or "none"}.')
+    text+=['','## Interpretation','Offline v2 expands numeric shorthand, timeline phrases and explicit authority expressions. It is a deterministic comparison, not proof of prompt quality with a live model. Run both live prompts with identical model and dataset before final submission. Hot recall matters: unknown authority is not a veto; ambiguous leads ask questions, while detected injection or sensitive cases cannot automate regardless of score. The dataset is a small development set, not an independent holdout. Exact normalized field matches are used (semantic equivalence is not counted). Replays are included in workflow accuracy but do not incur another model invocation.']
+    path.write_text('\n'.join(text)+'\n',encoding='utf8')
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--mode',choices=['offline','live'],default='offline');p.add_argument('--output',default=None);args=p.parse_args()
+    data=json.loads((ROOT/'data/leads.json').read_text())
+    output=Path(args.output or ROOT/'reports'/args.mode);output.mkdir(parents=True,exist_ok=True)
+    results=[evaluate(data,args.mode,v) for v in ('v1','v2')]
+    (output/'results.json').write_text(json.dumps(results,indent=2));write_report(results,output/'report.md')
+    for r in results:print(r['variant'],r['n'],'score accuracy',round(r['accuracy'],3),'hot recall',round(r['per_class']['Hot']['recall'],3),'route',round(r['routing_accuracy'],3),'duplicates',round(r['duplicate_accuracy'],3))

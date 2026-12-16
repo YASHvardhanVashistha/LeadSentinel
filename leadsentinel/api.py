@@ -27,3 +27,8 @@ def outbox():return crm.table('outbox')
 def errors():return crm.table('errors')
 @app.get('/api/activity')
 def activity():return crm.table('activity')
+
+@app.post("/api/expire-qualifications")
+def expire():return {"expired":crm.expire_qualifications()}
+@app.get("/api/consultations")
+def consultations():return crm.table("consultations")

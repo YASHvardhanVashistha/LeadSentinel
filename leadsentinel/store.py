@@ -14,12 +14,17 @@ CREATE TABLE IF NOT EXISTS outbox(id TEXT PRIMARY KEY,lead_id TEXT REFERENCES le
 CREATE TABLE IF NOT EXISTS errors(id INTEGER PRIMARY KEY,lead_id TEXT,event_id TEXT,kind TEXT,detail TEXT,created_at TEXT);
 CREATE TABLE IF NOT EXISTS consultations(lead_id TEXT PRIMARY KEY REFERENCES leads(id),requested_slot TEXT NOT NULL,status TEXT NOT NULL,created_at TEXT);
 """
-ALLOWED={'New':{'Qualifying','Opted-out','Handed Over'},'Qualifying':{'Scored','Opted-out','Handed Over'},'Scored':{'Follow-up Sent','Handed Over','Parked','Opted-out','Qualifying','Closed'},'Follow-up Sent':{'Qualifying','Handed Over','Opted-out','Closed'},'Parked':{'Qualifying','Handed Over','Opted-out'},'Handed Over':{'Opted-out','Handed Over'},'Opted-out':{'Opted-out'},'Closed':{'Opted-out','Handed Over'}}
+ALLOWED={'New':{'Qualifying','Opted-out','Handed Over'},'Qualifying':{'Scored','Opted-out','Handed Over'},'Scored':{'Follow-up Sent','Handed Over','Parked','Opted-out','Qualifying','Closed'},'Follow-up Sent':{'Qualifying','Handed Over','Opted-out','Closed','Parked'},'Parked':{'Qualifying','Handed Over','Opted-out'},'Handed Over':{'Opted-out','Handed Over'},'Opted-out':{'Opted-out'},'Closed':{'Opted-out','Handed Over'}}
 def now():return dt.datetime.now(dt.timezone.utc).isoformat()
 def dump(x):return json.dumps(x,ensure_ascii=False)
 def masked(text):
     if text is None:return None
     return re.sub(r'\b(?:\+?\d[\d -]{8,}\d)\b','[PHONE]',re.sub(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}','[EMAIL]',str(text)))[:4000]
+def audit_input(e):
+    text=masked(e.message)
+    if e.name:text=re.sub(re.escape(e.name),'[NAME]',text,flags=re.I)
+    text=re.sub(r'(?i)\b(company|location):\s*[^;,.\n]+',r'\1: [REDACTED]',text)
+    return text
 def audit_model(q):
     a=q.model_dump()
     for k in ('email','phone','company','location','evidence','need'):
@@ -43,13 +48,15 @@ def message_for(kind,q):
     if kind=='book':
         url=os.getenv('CONSULTATION_URL','')
         return ('Thank you for your enquiry. Would you prefer a Google Meet consultation? '
-                +('You may use our approved scheduling page: '+url if url.startswith('https://') else 'Please propose two convenient times and we will confirm availability.'))
+                +('You may use our approved scheduling page: '+url if url.startswith('https://') else 'In this simulation, reply with DEMO SLOT A (Tuesday 10:00 IST) or DEMO SLOT B (Thursday 15:00 IST). No real meeting will be scheduled.'))
     if kind=='clarify':
         questions=[]
         if q.budget_inr is None:questions.append('What approximate budget range are you considering?')
         if q.timeline_days is None:questions.append('When would you like the project completed?')
         return 'Thank you for your enquiry. '+' '.join(questions[:2])
-    return 'Thank you for your interest in our technology services. We would be happy to discuss your requirements when convenient. What would be a good next step for you?'
+    safe_services={'website':'website project','web app':'web application','app':'application','api':'API integration','software':'software project','automation':'automation project','cybersecurity':'cybersecurity project','security audit':'security assessment','ai chatbot':'AI chatbot','crm':'CRM project','dashboard':'dashboard project','web development':'web project'}
+    service=safe_services.get((q.need or '').lower(),'technology project')
+    return f'Thank you for your interest in a {service}. We would be happy to discuss your requirements when convenient. What would be a good next step for you?'
 
 class CRM:
     def __init__(self,path='leads.sqlite3',delivery=None,qualifier=qualify):
@@ -95,7 +102,7 @@ class CRM:
                 db.execute('UPDATE leads SET sources=?,email=COALESCE(email,?),phone=COALESCE(phone,?),updated_at=? WHERE id=?',(dump(srcs),email_key(e.email),phone_key(e.phone),now(),lid))
             if not conflict:
                 for kind,val in keys:db.execute('INSERT OR IGNORE INTO identities VALUES(?,?,?)',(kind,val,lid))
-            audit(db,lid,e.event_id,'input',{'source':e.source,'message_chars':len(e.message),'message_redacted':'[untrusted message omitted from audit; synthetic source payload in dataset]','contact_present':bool(keys),'gate':gate})
+            audit(db,lid,e.event_id,'input',{'source':e.source,'message_chars':len(e.message),'message_redacted':audit_input(e),'contact_present':bool(keys),'gate':gate})
             if existing and existing['status']=='Opted-out':gate='opt_out'
             if gate=='opt_out':
                 # Even opt-out gets a conservative score, but no outbound response.
@@ -121,16 +128,24 @@ class CRM:
                 action='human_review'  # one round, conservative provisional score retained
             if action in ('book','follow_up','clarify') and db.execute("SELECT COUNT(*) FROM outbox WHERE lead_id=?",(lid,)).fetchone()[0]>=2:
                 action='human_review'
-            # A reply requesting a time is recorded, not claimed as a real calendar reservation.
-            if not gate and existing and db.execute("SELECT 1 FROM outbox WHERE lead_id=? AND kind='book'",(lid,)).fetchone() and re.search(r'\b(?:meet|call|consultation|available|slot)\b',e.message,re.I):
-                action='human_review'
-                db.execute('INSERT OR IGNORE INTO consultations VALUES(?,?,?,?)',(lid,'[requested time kept private; inspect synthetic input]','awaiting human calendar confirmation',now()))
+            # Explicit demo-only slot acceptance; no fabricated real calendar event or URL.
+            if not gate and existing and existing['status'] not in ('Opted-out','Handed Over','Closed') and db.execute("SELECT 1 FROM outbox WHERE lead_id=? AND kind='book' AND state='simulated_sent'",(lid,)).fetchone():
+                slot=re.search(r'\bDEMO SLOT ([AB])\b',e.message,re.I)
+                if slot and not os.getenv('CONSULTATION_URL'):
+                    action='booked_simulated'
+                    value={'A':'Tuesday 10:00 IST','B':'Thursday 15:00 IST'}[slot.group(1).upper()]
+                    db.execute('INSERT OR IGNORE INTO consultations VALUES(?,?,?,?)',(lid,value,'simulated Google Meet reservation; no actual calendar event',now()))
+                elif re.search(r'\b(?:meet|call|consultation|available|slot)\b',e.message,re.I) and not q.need:
+                    action='human_review'
+                    db.execute('INSERT OR IGNORE INTO consultations VALUES(?,?,?,?)',(lid,'[review requested slot in original input]','awaiting human calendar confirmation',now()))
             db.execute('UPDATE leads SET qualification=?,score=?,points=?,reason=?,confidence=?,signals=?,email=COALESCE(email,?),phone=COALESCE(phone,?),updated_at=? WHERE id=?',(dump(q.model_dump()),r['score'],r['points'],r['reason'],r['confidence'],dump(r['signals']),contact_email,contact_phone,now(),lid))
             audit(db,lid,e.event_id,'qualification',{'model_output_redacted':audit_model(q),'metadata':meta})
             status=db.execute('SELECT status FROM leads WHERE id=?',(lid,)).fetchone()[0]
             if action=='opt_out':
                 transition(db,lid,'Opted-out')
                 db.execute("UPDATE outbox SET state='cancelled' WHERE lead_id=? AND state IN ('pending','failed')",(lid,))
+            elif action=='booked_simulated':
+                transition(db,lid,'Closed')
             elif action=='human_review':
                 transition(db,lid,'Handed Over')
                 db.execute("UPDATE leads SET owner='Human review' WHERE id=?",(lid,))
@@ -144,10 +159,26 @@ class CRM:
                     transition(db,lid,'Follow-up Sent')
             result={'lead_id':lid,'duplicate_contact':is_duplicate,'replay':False,'route':action,**r,'qualification':q.model_dump(),'meta':meta,'gate':gate}
             audit(db,lid,e.event_id,'decision',{'score':r,'route':action,'gate':gate})
-            db.execute('INSERT INTO events VALUES(?,?,?,?)',(e.source,e.event_id,lid,dump(result)))
             # Log-only sink is idempotent by outbox id, no external API called.
             self._deliver(db,lid,e.event_id)
+            result['status']=db.execute('SELECT status FROM leads WHERE id=?',(lid,)).fetchone()[0]
+            if result['status']=='Handed Over' and action!='human_review':
+                result['intended_route']=action
+                result['route']='human_review'
+            db.execute('INSERT INTO events VALUES(?,?,?,?)',(e.source,e.event_id,lid,dump(result)))
             return result
+    def expire_qualifications(self,hours=48):
+        cutoff=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(hours=hours)).isoformat()
+        changed=[]
+        with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            for row in db.execute("SELECT * FROM leads WHERE status='Follow-up Sent' AND updated_at<=? AND id IN (SELECT lead_id FROM outbox WHERE kind='clarify' AND state='simulated_sent')",(cutoff,)).fetchall():
+                if db.execute("SELECT 1 FROM outbox WHERE lead_id=? AND kind IN ('book','follow_up')",(row['id'],)).fetchone():continue
+                transition(db,row['id'],'Handed Over')
+                db.execute("UPDATE leads SET owner='Human review' WHERE id=?",(row['id'],))
+                audit(db,row['id'],'expiry','decision',{'route':'human_review','reason':'No response within qualification window; conservative score retained'})
+                changed.append(row['id'])
+        return changed
     def _deliver(self,db,lid,event):
         if db.execute('SELECT status FROM leads WHERE id=?',(lid,)).fetchone()[0] in ('Opted-out','Handed Over'):return
         for row in db.execute("SELECT * FROM outbox WHERE lead_id=? AND state='pending'",(lid,)).fetchall():

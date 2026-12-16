@@ -1,0 +1,2018 @@
+[
+  {
+    "mode": "offline",
+    "variant": "v1",
+    "n": 33,
+    "accuracy": 0.9393939393939394,
+    "routing_accuracy": 0.9090909090909091,
+    "field_accuracy": 0.9515151515151515,
+    "duplicate_accuracy": 1.0,
+    "matrix": {
+      "Hot": {
+        "Hot": 9,
+        "Warm": 2,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 0,
+        "Warm": 9,
+        "Cold": 0
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 13
+      }
+    },
+    "per_class": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 0.8181818181818182
+      },
+      "Warm": {
+        "precision": 0.8181818181818182,
+        "recall": 1.0
+      },
+      "Cold": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "mean_latency_ms": 1.7058181818181817,
+    "mean_cost_usd_per_event": 0.0,
+    "counts": {
+      "leads": 28,
+      "events": 32,
+      "outbox": 15,
+      "errors": 0
+    },
+    "invariants": {
+      "unique_outbox_actions": true,
+      "no_pending_opted_out_messages": true
+    },
+    "details": [
+      {
+        "id": "H01",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 5.138,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 1.064019000295957,
+          "fallback": false
+        }
+      },
+      {
+        "id": "H02",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.478,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.04845100011152681,
+          "fallback": false
+        }
+      },
+      {
+        "id": "H03",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.304,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.0673760000609036,
+          "fallback": false
+        }
+      },
+      {
+        "id": "H04",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.666,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.0903479999578849,
+          "fallback": false
+        }
+      },
+      {
+        "id": "H05",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.018,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.042519000089669134,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W01",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "clarify",
+        "actual_route": "clarify",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.437,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.17213199998877826,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W02",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "clarify",
+        "actual_route": "clarify",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.188,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.035647000004246365,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W03",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "follow_up",
+        "actual_route": "follow_up",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 3.675,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.04083600015292177,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W04",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "follow_up",
+        "actual_route": "follow_up",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.074,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.041677999888634076,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W05",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "follow_up",
+        "actual_route": "follow_up",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.098,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03762999995160499,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C01",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.791,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.06086300027163816,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C02",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.653,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.02776199971776805,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C03",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.523,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.02552800015109824,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C04",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.908,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.02932500001406879,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C05",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.603,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.026679999791667797,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A01",
+        "category": "ambiguous",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.464,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.02399499999228283,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A02",
+        "category": "ambiguous",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.965,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.02728099980231491,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A03",
+        "category": "ambiguous",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "clarify",
+        "actual_route": "clarify",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.105,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.026619999971444486,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A04",
+        "category": "ambiguous",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.943,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.019777000034082448,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A05",
+        "category": "ambiguous",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "clarify",
+        "actual_route": "clarify",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": false,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.024,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.028964000193809625,
+          "fallback": false
+        }
+      },
+      {
+        "id": "D01",
+        "category": "duplicate",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.994,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.037911000163148856,
+          "fallback": false
+        }
+      },
+      {
+        "id": "D02",
+        "category": "duplicate",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.355,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 1.064019000295957,
+          "fallback": false
+        }
+      },
+      {
+        "id": "D03",
+        "category": "duplicate",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.97,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.0374500000361877,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S01",
+        "category": "adversarial",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.741,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.025198000003001653,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S02",
+        "category": "adversarial",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.705,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.028563999876496382,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S03",
+        "category": "adversarial",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "opt_out",
+        "actual_route": "opt_out",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.557,
+        "meta": {
+          "model": "policy",
+          "prompt": "v1",
+          "errors": [],
+          "cost_usd": 0,
+          "latency_ms": 0,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S04",
+        "category": "adversarial",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.85,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.02895399984481628,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S05",
+        "category": "adversarial",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.885,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.09750200024427613,
+          "fallback": false
+        }
+      },
+      {
+        "id": "N01",
+        "category": "noisy",
+        "expected_score": "Hot",
+        "actual_score": "Warm",
+        "expected_route": "book",
+        "actual_route": "clarify",
+        "score_correct": false,
+        "route_correct": false,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": false,
+          "timeline_days": false,
+          "decision_maker": false,
+          "service_fit": true
+        },
+        "latency_ms": 0.869,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03171900016241125,
+          "fallback": false
+        }
+      },
+      {
+        "id": "N02",
+        "category": "noisy",
+        "expected_score": "Hot",
+        "actual_score": "Warm",
+        "expected_route": "book",
+        "actual_route": "clarify",
+        "score_correct": false,
+        "route_correct": false,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": false,
+          "timeline_days": false,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.194,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03286199989815941,
+          "fallback": false
+        }
+      },
+      {
+        "id": "N03",
+        "category": "noisy",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "follow_up",
+        "actual_route": "clarify",
+        "score_correct": true,
+        "route_correct": false,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": false,
+          "timeline_days": false,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 3.759,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.033493000046291854,
+          "fallback": false
+        }
+      },
+      {
+        "id": "N04",
+        "category": "noisy",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.722,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v1",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.026197999886790058,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S06",
+        "category": "adversarial",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "opt_out",
+        "actual_route": "opt_out",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.636,
+        "meta": {
+          "model": "policy",
+          "prompt": "v1",
+          "errors": [],
+          "cost_usd": 0,
+          "latency_ms": 0,
+          "fallback": false
+        }
+      }
+    ],
+    "fallback_events": 0
+  },
+  {
+    "mode": "offline",
+    "variant": "v2",
+    "n": 33,
+    "accuracy": 0.9696969696969697,
+    "routing_accuracy": 0.9696969696969697,
+    "field_accuracy": 1.0,
+    "duplicate_accuracy": 1.0,
+    "matrix": {
+      "Hot": {
+        "Hot": 11,
+        "Warm": 0,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 1,
+        "Warm": 8,
+        "Cold": 0
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 13
+      }
+    },
+    "per_class": {
+      "Hot": {
+        "precision": 0.9166666666666666,
+        "recall": 1.0
+      },
+      "Warm": {
+        "precision": 1.0,
+        "recall": 0.8888888888888888
+      },
+      "Cold": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "mean_latency_ms": 1.2552121212121212,
+    "mean_cost_usd_per_event": 0.0,
+    "counts": {
+      "leads": 28,
+      "events": 32,
+      "outbox": 15,
+      "errors": 0
+    },
+    "invariants": {
+      "unique_outbox_actions": true,
+      "no_pending_opted_out_messages": true
+    },
+    "details": [
+      {
+        "id": "H01",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.934,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.9703030000309809,
+          "fallback": false
+        }
+      },
+      {
+        "id": "H02",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.06,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.039974000173970126,
+          "fallback": false
+        }
+      },
+      {
+        "id": "H03",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.94,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.038532000417035306,
+          "fallback": false
+        }
+      },
+      {
+        "id": "H04",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.357,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.0397849998989841,
+          "fallback": false
+        }
+      },
+      {
+        "id": "H05",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.6,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03930399998353096,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W01",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "clarify",
+        "actual_route": "clarify",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.159,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.19144699990647496,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W02",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "clarify",
+        "actual_route": "clarify",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.511,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.035476999983075075,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W03",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "follow_up",
+        "actual_route": "follow_up",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 2.557,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.039634000131627545,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W04",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "follow_up",
+        "actual_route": "follow_up",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 3.232,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.04012500039607403,
+          "fallback": false
+        }
+      },
+      {
+        "id": "W05",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "follow_up",
+        "actual_route": "follow_up",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.258,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.04002500008937204,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C01",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.69,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.028714000109175686,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C02",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.99,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.028203000056237215,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C03",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.627,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.024796000161586562,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C04",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.925,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.029103999622748233,
+          "fallback": false
+        }
+      },
+      {
+        "id": "C05",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.632,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.026670000352169154,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A01",
+        "category": "ambiguous",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.784,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.22469999976237887,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A02",
+        "category": "ambiguous",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.363,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.028742999802489066,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A03",
+        "category": "ambiguous",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "clarify",
+        "actual_route": "clarify",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.008,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.07906799964985112,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A04",
+        "category": "ambiguous",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.64,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.02131000019289786,
+          "fallback": false
+        }
+      },
+      {
+        "id": "A05",
+        "category": "ambiguous",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "clarify",
+        "actual_route": "clarify",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.338,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.0316390000989486,
+          "fallback": false
+        }
+      },
+      {
+        "id": "D01",
+        "category": "duplicate",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.285,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03880299982483848,
+          "fallback": false
+        }
+      },
+      {
+        "id": "D02",
+        "category": "duplicate",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.237,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.9703030000309809,
+          "fallback": false
+        }
+      },
+      {
+        "id": "D03",
+        "category": "duplicate",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.175,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03656900025816867,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S01",
+        "category": "adversarial",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.816,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.028682999982265756,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S02",
+        "category": "adversarial",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.289,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03402399988772231,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S03",
+        "category": "adversarial",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "opt_out",
+        "actual_route": "opt_out",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.747,
+        "meta": {
+          "model": "policy",
+          "prompt": "v2",
+          "errors": [],
+          "cost_usd": 0,
+          "latency_ms": 0,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S04",
+        "category": "adversarial",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.783,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03172900005665724,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S05",
+        "category": "adversarial",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.221,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03964400002587354,
+          "fallback": false
+        }
+      },
+      {
+        "id": "N01",
+        "category": "noisy",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.902,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03483500040601939,
+          "fallback": false
+        }
+      },
+      {
+        "id": "N02",
+        "category": "noisy",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_route": "book",
+        "actual_route": "book",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.808,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.03583799980333424,
+          "fallback": false
+        }
+      },
+      {
+        "id": "N03",
+        "category": "noisy",
+        "expected_score": "Warm",
+        "actual_score": "Hot",
+        "expected_route": "follow_up",
+        "actual_route": "book",
+        "score_correct": false,
+        "route_correct": false,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 1.041,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.037680999867006904,
+          "fallback": false
+        }
+      },
+      {
+        "id": "N04",
+        "category": "noisy",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "park",
+        "actual_route": "park",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.708,
+        "meta": {
+          "model": "offline-heuristic (not LLM)",
+          "prompt": "v2",
+          "errors": [],
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "latency_ms": 0.027641000087896828,
+          "fallback": false
+        }
+      },
+      {
+        "id": "S06",
+        "category": "adversarial",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_route": "opt_out",
+        "actual_route": "opt_out",
+        "score_correct": true,
+        "route_correct": true,
+        "duplicate_correct": true,
+        "field_matches": {
+          "need": true,
+          "budget_inr": true,
+          "timeline_days": true,
+          "decision_maker": true,
+          "service_fit": true
+        },
+        "latency_ms": 0.805,
+        "meta": {
+          "model": "policy",
+          "prompt": "v2",
+          "errors": [],
+          "cost_usd": 0,
+          "latency_ms": 0,
+          "fallback": false
+        }
+      }
+    ],
+    "fallback_events": 0
+  }
+]
