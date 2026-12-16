@@ -1,4 +1,4 @@
-import json, os, re, time
+import json, os, re, time, threading
 from pathlib import Path
 import httpx
 from .models import Qualification, email_key, phone_key
@@ -11,6 +11,18 @@ def load_env():
             if line and not line.startswith('#') and '=' in line:
                 k,v=line.split('=',1); os.environ.setdefault(k.strip(), v.strip())
 load_env()
+
+_request_lock=threading.Lock()
+_last_request_started=0.0
+def paced_request(client,url,headers,payload):
+    """Local process-wide request pacing; no key or raw response is logged."""
+    global _last_request_started
+    interval=max(0.0,float(os.getenv('LLM_MIN_INTERVAL_SECONDS','0')))
+    with _request_lock:
+        wait=interval-(time.monotonic()-_last_request_started)
+        if wait>0:time.sleep(wait)
+        _last_request_started=time.monotonic()
+    return client.post(url,headers=headers,json=payload)
 
 def guard(text):
     lower=text.lower()
@@ -69,27 +81,41 @@ def qualify(event,variant='v2',mode='offline',client=None):
     sys=(ROOT/'prompts'/f'{variant}.txt').read_text()+'\nJSON schema: '+json.dumps(Qualification.model_json_schema())
     data={'message': event.message,'source':event.source,'email':event.email,'phone':event.phone}
     messages=[{'role':'system','content':sys},{'role':'user','content':json.dumps(data,ensure_ascii=False)}]
-    client=client or httpx.Client(timeout=15.0)
-    q=None
+    owned=client is None
+    client=client or httpx.Client(timeout=45.0)
+    q=None; usage_complete=True; request_count=0
     for attempt in range(3):
         try:
-            response=client.post((base or 'https://test.invalid/v1').rstrip('/')+'/chat/completions',headers={'Authorization':'Bearer '+(key or 'test')},json={'model':model or 'test','messages':messages,'temperature':0})
+            request_count+=1
+            response=paced_request(client,(base or 'https://test.invalid/v1').rstrip('/')+'/chat/completions',{'Authorization':'Bearer '+(key or 'test')},{'model':model or 'test','messages':messages,'temperature':0})
             response.raise_for_status(); res=response.json()
-            u=res.get('usage',{}); usage['input_tokens']+=u.get('prompt_tokens',0); usage['output_tokens']+=u.get('completion_tokens',0)
+            u=res.get('usage') or {}; usage_complete=usage_complete and all(isinstance(u.get(k),int) for k in ('prompt_tokens','completion_tokens')); usage['input_tokens']+=u.get('prompt_tokens',0) or 0; usage['output_tokens']+=u.get('completion_tokens',0) or 0
             raw=res['choices'][0]['message']['content']
             try:
                 q=parse_output(raw); break
             except Exception:
                 errors.append('malformed_or_schema_invalid')
                 messages=messages[:2]+[{'role':'assistant','content':str(raw)[:5000]},{'role':'user','content':'Repair the prior output to valid JSON matching the schema exactly. No prose. Use null for unknown facts.'}]
+        except httpx.HTTPStatusError as e:
+            status=e.response.status_code
+            errors.append(f'HTTP_{status}')
+            if status in (400,401,403,404):break
+            if status==429:
+                try:delay=float(e.response.headers.get('Retry-After','10'))
+                except ValueError:delay=10
+                if attempt<2:time.sleep(min(60,max(5,delay)))
+            if status>=500:usage_complete=False
         except Exception as e:
             errors.append(type(e).__name__)
-        time.sleep(.2*(2**attempt))
+            usage_complete=False
+        if attempt<2:time.sleep(.2*(2**attempt))
+    if owned:client.close()
     fallback=q is None
     if fallback:
         q=offline_extract(event,variant).model_copy(update={'confidence':.25})
     cost=None
     try:
+        if not usage_complete:raise ValueError('Provider usage incomplete')
         cost=(usage['input_tokens']*float(os.environ['LLM_INPUT_USD_PER_MILLION'])+usage['output_tokens']*float(os.environ['LLM_OUTPUT_USD_PER_MILLION']))/1e6
     except (KeyError,ValueError): pass
-    return q,{'model':model or 'test','prompt':variant,'errors':errors,**usage,'cost_usd':cost,'latency_ms':(time.perf_counter()-start)*1000,'fallback':fallback}
+    return q,{'model':model or 'test','prompt':variant,'errors':errors,**usage,'cost_usd':cost,'usage_complete':usage_complete,'request_count':request_count,'latency_ms':(time.perf_counter()-start)*1000,'fallback':fallback}

@@ -12,6 +12,6 @@ test_schema_repair (test_workflow.WorkflowTests.test_schema_repair) ... ok
 test_sensitive (test_workflow.WorkflowTests.test_sensitive) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 2.417s
+Ran 12 tests in 1.616s
 
 OK

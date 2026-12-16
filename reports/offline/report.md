@@ -4,10 +4,11 @@ Engine mode: **offline**. Offline means deterministic test doubles, not live LLM
 
 | Variant | Score accuracy | Hot recall | Extraction | Routing | Dedup / replay | Mean latency ms | USD/event |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| v1 | 93.9% | 81.8% | 95.2% | 90.9% | 100.0% | 1.71 | 0.000000 |
-| v2 | 97.0% | 100.0% | 100.0% | 97.0% | 100.0% | 1.26 | 0.000000 |
+| v1 | 93.9% | 81.8% | 95.2% | 90.9% | 100.0% | 1.25 | 0.000000 |
+| v2 | 97.0% | 100.0% | 100.0% | 97.0% | 100.0% | 0.86 | 0.000000 |
 
 ## v1 — confusion matrix
+Models: ['offline-heuristic (not LLM)']. Provider calls: 0. Input/output tokens: 0/0. Latency includes all workflow operations and configured request pacing.
 
 | Actual / predicted | Hot | Warm | Cold |
 |---|---:|---:|---:|
@@ -31,6 +32,7 @@ Database counts: {'leads': 28, 'events': 32, 'outbox': 15, 'errors': 0}. Invaria
 - N03 (noisy): score Warm vs Warm; route clarify vs follow_up; field mismatches: budget_inr, timeline_days.
 
 ## v2 — confusion matrix
+Models: ['offline-heuristic (not LLM)']. Provider calls: 0. Input/output tokens: 0/0. Latency includes all workflow operations and configured request pacing.
 
 | Actual / predicted | Hot | Warm | Cold |
 |---|---:|---:|---:|

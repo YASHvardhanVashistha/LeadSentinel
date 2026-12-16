@@ -16,16 +16,22 @@ python -m uvicorn leadsentinel.api:app --host 127.0.0.1 --port 8000
 
 Visit http://127.0.0.1:8000 for the dashboard, or http://127.0.0.1:8000/docs for the interactive API. On macOS/Linux activate with `source .venv/bin/activate`. The app creates a local SQLite file; set DB_PATH for a fresh demo database. Never run the unauthenticated demo on a public interface.
 
-### Live LLM configuration — required before final submission
-The default offline engine is a deterministic **test double**, not a language model. It is included so reliability and UI testing work without credentials. The live engine calls an OpenAI-compatible chat completions endpoint, validates output with Pydantic, retries malformed responses with a repair prompt and sends low-confidence fallbacks to human review.
+### Live Gemini evaluation — required before final submission
+The default offline engine is a deterministic **test double**, not a language model. The Gemini runner uses the provider's documented OpenAI-compatible REST endpoint and the same Pydantic output validation/repair used by the generic provider. 
 
-Copy `.env.example` to `.env`. Set `LLM_BASE_URL` (provider's documented base URL, usually ending in /v1), `LLM_MODEL`, and `LLM_API_KEY` locally. Do not commit this file or paste a key into chat. Choose a provider/model whose endpoint supports chat completions. Optional input/output prices must be entered in USD per million tokens from the provider's published rates; absent prices are reported as unknown, not zero. Live mode sends only synthetic inputs to the provider. The dashboard has an engine selector.
-
+1. Create a project key at https://aistudio.google.com/apikey . Verify the available model, project billing and quota at https://aistudio.google.com/rate-limit .
+2. Run the single-request preflight, then start the actual experiment:
+   
 ```powershell
-python evaluate.py --mode live
+python run_gemini.py --check
+python run_gemini.py
 ```
 
-This compares **two real prompt variants** on the same 33 labelled synthetic events. It will write `reports/live/results.json` and `reports/live/report.md`. No live-model metrics are claimed in the current checkpoint. Check the provider's quotas and costs first; at least 62 qualification calls are typically needed across both variants, plus retries. The supplied offline comparison is not a substitute for the required live comparison.
+The runner prompts for your hidden API key each time (or reads GEMINI_API_KEY from your environment), sets Gemini 3.5 Flash-Lite and paces requests to 6/minute by default. It never saves or prints the key. Use `--rpm 3` if your quota is lower, or `--model <model-id>` if your Google project does not support the default. Check your provider's supported quota and any billing first; do not assume a free tier is available. The 33-event dataset is synthetic and includes replays and policy-only decisions; a full comparison normally sends about 60 model calls plus preflight and possible retries. At 6/minute expect about 10 minutes or longer. The command saves a timestamped `reports/live-*/results.json` and `report.md`. Provider access or exhausted rate-limit errors stop the experiment rather than passing off fallback results as a complete live benchmark. Some provider timeouts or malformed output can still cause explicitly reported fallbacks. No live metrics are claimed in this package.
+
+For the dashboard's live mode, copy .env.example to .env and set LLM_API_KEY privately on your machine. The file is excluded from Git. Alternately set the three configuration variables in the current shell; the terminal runner does not persist its settings to another process. Never paste the key into a chat or repository. Optional LLM_INPUT_USD_PER_MILLION and LLM_OUTPUT_USD_PER_MILLION should be configured with current provider rates if billed, or 0 if you independently confirm free tier; without rates, the report displays unknown token cost. No cost estimate is a billing statement.
+
+Official provider docs: https://aistudio.google.com/docs/openai and https://aistudio.google.com/docs/models/gemini-3.5-flash-lite .
 
 ## Why this stack
 - Python and FastAPI: typed webhook endpoints, straightforward testing and minimal dependencies.

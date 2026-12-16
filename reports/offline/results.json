@@ -38,7 +38,7 @@
         "recall": 1.0
       }
     },
-    "mean_latency_ms": 1.7058181818181817,
+    "mean_latency_ms": 1.2472121212121212,
     "mean_cost_usd_per_event": 0.0,
     "counts": {
       "leads": 28,
@@ -68,7 +68,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 5.138,
+        "latency_ms": 3.66,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -76,7 +76,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 1.064019000295957,
+          "latency_ms": 0.9741529997882026,
           "fallback": false
         }
       },
@@ -97,7 +97,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.478,
+        "latency_ms": 1.738,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -105,7 +105,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.04845100011152681,
+          "latency_ms": 0.042129000121349236,
           "fallback": false
         }
       },
@@ -126,7 +126,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.304,
+        "latency_ms": 0.774,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -134,7 +134,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.0673760000609036,
+          "latency_ms": 0.03664899986688397,
           "fallback": false
         }
       },
@@ -155,7 +155,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.666,
+        "latency_ms": 1.232,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -163,7 +163,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.0903479999578849,
+          "latency_ms": 0.03810099997281213,
           "fallback": false
         }
       },
@@ -184,7 +184,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.018,
+        "latency_ms": 1.426,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -192,7 +192,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.042519000089669134,
+          "latency_ms": 0.038110999867058126,
           "fallback": false
         }
       },
@@ -213,7 +213,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.437,
+        "latency_ms": 1.706,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -221,7 +221,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.17213199998877826,
+          "latency_ms": 0.13645499984704657,
           "fallback": false
         }
       },
@@ -242,7 +242,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.188,
+        "latency_ms": 1.946,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -250,7 +250,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.035647000004246365,
+          "latency_ms": 0.03381300030014245,
           "fallback": false
         }
       },
@@ -271,7 +271,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 3.675,
+        "latency_ms": 1.558,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -279,7 +279,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.04083600015292177,
+          "latency_ms": 0.038382000184356,
           "fallback": false
         }
       },
@@ -300,7 +300,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.074,
+        "latency_ms": 1.613,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -308,7 +308,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.041677999888634076,
+          "latency_ms": 0.0365279997822654,
           "fallback": false
         }
       },
@@ -329,7 +329,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.098,
+        "latency_ms": 1.629,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -337,7 +337,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03762999995160499,
+          "latency_ms": 0.03594700001485762,
           "fallback": false
         }
       },
@@ -358,7 +358,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.791,
+        "latency_ms": 1.343,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -366,7 +366,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.06086300027163816,
+          "latency_ms": 0.05321000026015099,
           "fallback": false
         }
       },
@@ -387,7 +387,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.653,
+        "latency_ms": 1.429,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -395,7 +395,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.02776199971776805,
+          "latency_ms": 0.026981000246451003,
           "fallback": false
         }
       },
@@ -416,7 +416,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.523,
+        "latency_ms": 1.472,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -424,7 +424,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.02552800015109824,
+          "latency_ms": 0.04417299987835577,
           "fallback": false
         }
       },
@@ -445,7 +445,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.908,
+        "latency_ms": 1.708,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -453,7 +453,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.02932500001406879,
+          "latency_ms": 0.11399300001357915,
           "fallback": false
         }
       },
@@ -474,7 +474,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.603,
+        "latency_ms": 1.438,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -482,7 +482,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.026679999791667797,
+          "latency_ms": 0.02968600028907531,
           "fallback": false
         }
       },
@@ -503,7 +503,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.464,
+        "latency_ms": 1.677,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -511,7 +511,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.02399499999228283,
+          "latency_ms": 0.023584000246046344,
           "fallback": false
         }
       },
@@ -532,7 +532,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.965,
+        "latency_ms": 0.743,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -540,7 +540,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.02728099980231491,
+          "latency_ms": 0.025908000225172145,
           "fallback": false
         }
       },
@@ -561,7 +561,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.105,
+        "latency_ms": 0.839,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -569,7 +569,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.026619999971444486,
+          "latency_ms": 0.026398999580123927,
           "fallback": false
         }
       },
@@ -590,7 +590,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.943,
+        "latency_ms": 0.685,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -598,7 +598,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.019777000034082448,
+          "latency_ms": 0.01882600008684676,
           "fallback": false
         }
       },
@@ -619,7 +619,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.024,
+        "latency_ms": 0.841,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -627,7 +627,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.028964000193809625,
+          "latency_ms": 0.030105999940133188,
           "fallback": false
         }
       },
@@ -648,7 +648,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.994,
+        "latency_ms": 1.893,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -656,7 +656,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.037911000163148856,
+          "latency_ms": 0.07403900008284836,
           "fallback": false
         }
       },
@@ -677,7 +677,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.355,
+        "latency_ms": 0.188,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -685,7 +685,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 1.064019000295957,
+          "latency_ms": 0.9741529997882026,
           "fallback": false
         }
       },
@@ -706,7 +706,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.97,
+        "latency_ms": 0.814,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -714,7 +714,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.0374500000361877,
+          "latency_ms": 0.03644799971880275,
           "fallback": false
         }
       },
@@ -735,7 +735,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.741,
+        "latency_ms": 0.664,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -743,7 +743,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.025198000003001653,
+          "latency_ms": 0.02493700003469712,
           "fallback": false
         }
       },
@@ -764,7 +764,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.705,
+        "latency_ms": 0.634,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -772,7 +772,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.028563999876496382,
+          "latency_ms": 0.029636000363097992,
           "fallback": false
         }
       },
@@ -793,7 +793,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.557,
+        "latency_ms": 0.613,
         "meta": {
           "model": "policy",
           "prompt": "v1",
@@ -820,7 +820,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.85,
+        "latency_ms": 0.679,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -828,7 +828,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.02895399984481628,
+          "latency_ms": 0.02875400014090701,
           "fallback": false
         }
       },
@@ -849,7 +849,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.885,
+        "latency_ms": 0.66,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -857,7 +857,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.09750200024427613,
+          "latency_ms": 0.03913299997293507,
           "fallback": false
         }
       },
@@ -878,7 +878,7 @@
           "decision_maker": false,
           "service_fit": true
         },
-        "latency_ms": 0.869,
+        "latency_ms": 0.888,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -886,7 +886,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03171900016241125,
+          "latency_ms": 0.03095800002483884,
           "fallback": false
         }
       },
@@ -907,7 +907,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.194,
+        "latency_ms": 1.537,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -915,7 +915,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03286199989815941,
+          "latency_ms": 0.03266099975007819,
           "fallback": false
         }
       },
@@ -936,7 +936,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 3.759,
+        "latency_ms": 1.888,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -944,7 +944,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.033493000046291854,
+          "latency_ms": 0.03269099988756352,
           "fallback": false
         }
       },
@@ -965,7 +965,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.722,
+        "latency_ms": 0.661,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v1",
@@ -973,7 +973,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.026197999886790058,
+          "latency_ms": 0.026229000013699988,
           "fallback": false
         }
       },
@@ -994,7 +994,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.636,
+        "latency_ms": 0.582,
         "meta": {
           "model": "policy",
           "prompt": "v1",
@@ -1005,6 +1005,12 @@
         }
       }
     ],
+    "model_names": [
+      "offline-heuristic (not LLM)"
+    ],
+    "provider_request_count": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
     "fallback_events": 0
   },
   {
@@ -1046,7 +1052,7 @@
         "recall": 1.0
       }
     },
-    "mean_latency_ms": 1.2552121212121212,
+    "mean_latency_ms": 0.8606060606060606,
     "mean_cost_usd_per_event": 0.0,
     "counts": {
       "leads": 28,
@@ -1076,7 +1082,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.934,
+        "latency_ms": 1.396,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1084,7 +1090,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.9703030000309809,
+          "latency_ms": 0.44362999960867455,
           "fallback": false
         }
       },
@@ -1105,7 +1111,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.06,
+        "latency_ms": 0.777,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1113,7 +1119,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.039974000173970126,
+          "latency_ms": 0.037059000078443205,
           "fallback": false
         }
       },
@@ -1134,7 +1140,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.94,
+        "latency_ms": 0.723,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1142,7 +1148,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.038532000417035306,
+          "latency_ms": 0.03562600022632978,
           "fallback": false
         }
       },
@@ -1163,7 +1169,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.357,
+        "latency_ms": 0.752,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1171,7 +1177,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.0397849998989841,
+          "latency_ms": 0.03589699963413295,
           "fallback": false
         }
       },
@@ -1192,7 +1198,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.6,
+        "latency_ms": 1.187,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1200,7 +1206,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03930399998353096,
+          "latency_ms": 0.03913299997293507,
           "fallback": false
         }
       },
@@ -1221,7 +1227,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.159,
+        "latency_ms": 1.523,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1229,7 +1235,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.19144699990647496,
+          "latency_ms": 0.12128700018365635,
           "fallback": false
         }
       },
@@ -1250,7 +1256,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.511,
+        "latency_ms": 1.568,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1258,7 +1264,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.035476999983075075,
+          "latency_ms": 0.03447500012043747,
           "fallback": false
         }
       },
@@ -1279,7 +1285,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 2.557,
+        "latency_ms": 1.497,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1287,7 +1293,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.039634000131627545,
+          "latency_ms": 0.037610000163113,
           "fallback": false
         }
       },
@@ -1308,7 +1314,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 3.232,
+        "latency_ms": 1.861,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1316,7 +1322,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.04012500039607403,
+          "latency_ms": 0.5012279998481972,
           "fallback": false
         }
       },
@@ -1337,7 +1343,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.258,
+        "latency_ms": 0.85,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1345,7 +1351,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.04002500008937204,
+          "latency_ms": 0.03607799999372219,
           "fallback": false
         }
       },
@@ -1366,7 +1372,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.69,
+        "latency_ms": 0.653,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1374,7 +1380,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.028714000109175686,
+          "latency_ms": 0.056505999964429066,
           "fallback": false
         }
       },
@@ -1395,7 +1401,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.99,
+        "latency_ms": 0.571,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1403,7 +1409,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.028203000056237215,
+          "latency_ms": 0.026670000352169154,
           "fallback": false
         }
       },
@@ -1424,7 +1430,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.627,
+        "latency_ms": 0.647,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1432,7 +1438,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.024796000161586562,
+          "latency_ms": 0.02532799999244162,
           "fallback": false
         }
       },
@@ -1453,7 +1459,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.925,
+        "latency_ms": 0.603,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1461,7 +1467,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.029103999622748233,
+          "latency_ms": 0.026439000066602603,
           "fallback": false
         }
       },
@@ -1482,7 +1488,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.632,
+        "latency_ms": 0.568,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1490,7 +1496,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.026670000352169154,
+          "latency_ms": 0.026448999960848596,
           "fallback": false
         }
       },
@@ -1511,7 +1517,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.784,
+        "latency_ms": 0.666,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1519,7 +1525,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.22469999976237887,
+          "latency_ms": 0.12925200007884996,
           "fallback": false
         }
       },
@@ -1540,7 +1546,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.363,
+        "latency_ms": 0.874,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1548,7 +1554,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.028742999802489066,
+          "latency_ms": 0.028203000056237215,
           "fallback": false
         }
       },
@@ -1569,7 +1575,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.008,
+        "latency_ms": 1.038,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1577,7 +1583,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.07906799964985112,
+          "latency_ms": 0.02934499980256078,
           "fallback": false
         }
       },
@@ -1598,7 +1604,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.64,
+        "latency_ms": 0.507,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1606,7 +1612,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.02131000019289786,
+          "latency_ms": 0.02057799974863883,
           "fallback": false
         }
       },
@@ -1627,7 +1633,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.338,
+        "latency_ms": 0.822,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1635,7 +1641,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.0316390000989486,
+          "latency_ms": 0.030647999665234238,
           "fallback": false
         }
       },
@@ -1656,7 +1662,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.285,
+        "latency_ms": 0.829,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1664,7 +1670,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03880299982483848,
+          "latency_ms": 0.03689999994094251,
           "fallback": false
         }
       },
@@ -1685,7 +1691,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.237,
+        "latency_ms": 0.179,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1693,7 +1699,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.9703030000309809,
+          "latency_ms": 0.44362999960867455,
           "fallback": false
         }
       },
@@ -1714,7 +1720,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.175,
+        "latency_ms": 0.843,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1722,7 +1728,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03656900025816867,
+          "latency_ms": 0.0374500000361877,
           "fallback": false
         }
       },
@@ -1743,7 +1749,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.816,
+        "latency_ms": 0.712,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1751,7 +1757,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.028682999982265756,
+          "latency_ms": 0.027601000056165503,
           "fallback": false
         }
       },
@@ -1772,7 +1778,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.289,
+        "latency_ms": 1.029,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1780,7 +1786,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03402399988772231,
+          "latency_ms": 0.03141899969705264,
           "fallback": false
         }
       },
@@ -1801,7 +1807,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.747,
+        "latency_ms": 0.534,
         "meta": {
           "model": "policy",
           "prompt": "v2",
@@ -1828,7 +1834,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.783,
+        "latency_ms": 0.689,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1836,7 +1842,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03172900005665724,
+          "latency_ms": 0.03146900007777731,
           "fallback": false
         }
       },
@@ -1857,7 +1863,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.221,
+        "latency_ms": 0.68,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1865,7 +1871,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03964400002587354,
+          "latency_ms": 0.03672799994092202,
           "fallback": false
         }
       },
@@ -1886,7 +1892,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.902,
+        "latency_ms": 0.762,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1894,7 +1900,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03483500040601939,
+          "latency_ms": 0.0328010000885115,
           "fallback": false
         }
       },
@@ -1915,7 +1921,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.808,
+        "latency_ms": 0.763,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1923,7 +1929,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.03583799980333424,
+          "latency_ms": 0.034854999739764025,
           "fallback": false
         }
       },
@@ -1944,7 +1950,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 1.041,
+        "latency_ms": 0.794,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1952,7 +1958,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.037680999867006904,
+          "latency_ms": 0.03577699999368633,
           "fallback": false
         }
       },
@@ -1973,7 +1979,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.708,
+        "latency_ms": 0.799,
         "meta": {
           "model": "offline-heuristic (not LLM)",
           "prompt": "v2",
@@ -1981,7 +1987,7 @@
           "input_tokens": 0,
           "output_tokens": 0,
           "cost_usd": 0.0,
-          "latency_ms": 0.027641000087896828,
+          "latency_ms": 0.026248999802191975,
           "fallback": false
         }
       },
@@ -2002,7 +2008,7 @@
           "decision_maker": true,
           "service_fit": true
         },
-        "latency_ms": 0.805,
+        "latency_ms": 0.704,
         "meta": {
           "model": "policy",
           "prompt": "v2",
@@ -2013,6 +2019,12 @@
         }
       }
     ],
+    "model_names": [
+      "offline-heuristic (not LLM)"
+    ],
+    "provider_request_count": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
     "fallback_events": 0
   }
 ]
